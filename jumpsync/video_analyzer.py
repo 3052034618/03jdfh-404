@@ -200,6 +200,7 @@ class VideoAnalyzer:
     def identify_jumpscares(self, segment: VideoSegment) -> List[JumpScarePoint]:
         jumpscares: List[JumpScarePoint] = []
         intensity_threshold = 7.0
+        dialogue_window = 1.5
 
         for i, kf in enumerate(segment.keyframes):
             if kf.is_jump_scare or kf.intensity >= intensity_threshold:
@@ -210,22 +211,68 @@ class VideoAnalyzer:
                                  for nf in nearby_frames if nf != kf]
                 context = f"前后关键帧: {', '.join(context_parts)}" if context_parts else ""
 
+                nearby_dialogues = []
+                seen_dialogues = set()
+                for nf in nearby_frames:
+                    if abs(nf.timestamp - kf.timestamp) <= dialogue_window:
+                        dlg_text = None
+                        if nf.dialogue and nf != kf:
+                            dlg_text = nf.dialogue
+                        elif nf.frame_type == FrameType.SUBTITLE and nf != kf:
+                            dlg_text = nf.dialogue or nf.description or "(字幕)"
+
+                        if dlg_text:
+                            dedupe_key = (round(nf.timestamp, 3), dlg_text)
+                            if dedupe_key not in seen_dialogues:
+                                seen_dialogues.add(dedupe_key)
+                                nearby_dialogues.append({
+                                    "time": nf.timestamp,
+                                    "text": dlg_text,
+                                    "frame_type": nf.frame_type.value,
+                                    "offset": round(nf.timestamp - kf.timestamp, 3)
+                                })
+
                 jumpscares.append(JumpScarePoint(
                     id=js_id,
                     name=f"{FRAME_TYPE_LABELS.get(kf.frame_type, kf.frame_type.value)}@{kf.timestamp}s",
                     primary_frame=kf,
-                    context=context
+                    context=context,
+                    nearby_dialogues=nearby_dialogues
                 ))
 
         if not jumpscares:
             for i, kf in enumerate(segment.keyframes):
                 if kf.frame_type in [FrameType.MONSTER_ENTER, FrameType.JUMP_CUT, FrameType.SILENCE_HIT]:
                     js_id = f"JS{len(jumpscares) + 1:03d}"
+
+                    nearby_frames = self._get_nearby_frames(segment.keyframes, kf, window=3.0)
+                    nearby_dialogues = []
+                    seen_dialogues = set()
+                    for nf in nearby_frames:
+                        if abs(nf.timestamp - kf.timestamp) <= dialogue_window:
+                            dlg_text = None
+                            if nf.dialogue and nf != kf:
+                                dlg_text = nf.dialogue
+                            elif nf.frame_type == FrameType.SUBTITLE and nf != kf:
+                                dlg_text = nf.dialogue or nf.description or "(字幕)"
+
+                            if dlg_text:
+                                dedupe_key = (round(nf.timestamp, 3), dlg_text)
+                                if dedupe_key not in seen_dialogues:
+                                    seen_dialogues.add(dedupe_key)
+                                    nearby_dialogues.append({
+                                        "time": nf.timestamp,
+                                        "text": dlg_text,
+                                        "frame_type": nf.frame_type.value,
+                                        "offset": round(nf.timestamp - kf.timestamp, 3)
+                                    })
+
                     jumpscares.append(JumpScarePoint(
                         id=js_id,
                         name=f"{FRAME_TYPE_LABELS.get(kf.frame_type, kf.frame_type.value)}@{kf.timestamp}s",
                         primary_frame=kf,
-                        context="自动识别的潜在跳吓点"
+                        context="自动识别的潜在跳吓点",
+                        nearby_dialogues=nearby_dialogues
                     ))
 
         return jumpscares

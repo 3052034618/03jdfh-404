@@ -102,6 +102,7 @@ class JumpScarePoint(BaseModel):
     sounds: List[SoundEffect] = Field(default_factory=list)
     silence_windows: List[SilenceWindow] = Field(default_factory=list)
     context: str = Field("", description="跳吓点上下文描述")
+    nearby_dialogues: List[Dict[str, Any]] = Field(default_factory=list)
 
     @property
     def visual_time(self) -> float:
@@ -111,9 +112,42 @@ class JumpScarePoint(BaseModel):
         return round(self.visual_time - sound.actual_time, 3)
 
     def has_dialogue_conflict(self, sound: SoundEffect) -> bool:
-        if not self.primary_frame.dialogue:
-            return False
-        return sound.actual_time <= self.visual_time <= sound.end_time
+        DIALOGUE_PROXIMITY = 1.0
+        LOUD_SOUND_TYPES = {SoundType.SCREAM, SoundType.STINGER, SoundType.LOW_RUMBLE}
+
+        sound_start = sound.actual_time
+        sound_end = sound.end_time
+
+        if self.primary_frame.dialogue:
+            if sound_start - DIALOGUE_PROXIMITY <= self.visual_time <= sound_end + DIALOGUE_PROXIMITY:
+                if sound.sound_type in LOUD_SOUND_TYPES or sound.max_volume >= 0.7:
+                    return True
+            if sound_start <= self.visual_time <= sound_end:
+                return True
+
+        for dlg in self.nearby_dialogues:
+            dlg_time = dlg.get('time', 0)
+            if sound.sound_type in LOUD_SOUND_TYPES or sound.max_volume >= 0.7:
+                if sound_start - DIALOGUE_PROXIMITY <= dlg_time <= sound_end + DIALOGUE_PROXIMITY:
+                    return True
+            if sound_start <= dlg_time <= sound_end:
+                return True
+
+        return False
+
+    def get_all_dialogue_texts(self) -> List[str]:
+        texts = []
+        seen = set()
+        if self.primary_frame.dialogue:
+            t = self.primary_frame.dialogue
+            texts.append(t)
+            seen.add(t)
+        for dlg in self.nearby_dialogues:
+            t = dlg.get('text')
+            if t and t not in seen:
+                texts.append(t)
+                seen.add(t)
+        return texts
 
 
 class AdjustmentCommand(BaseModel):

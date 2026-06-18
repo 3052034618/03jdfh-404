@@ -107,7 +107,8 @@ class ReportGenerator:
             max_lead_time = 0.0
             max_volume = 0.0
             has_dialogue_cover = False
-            dialogue_text = js.primary_frame.dialogue
+            all_dialogues = js.get_all_dialogue_texts()
+            dialogue_text = "\n".join(all_dialogues) if all_dialogues else None
 
             for sound in js.sounds:
                 lead_time = js.get_sound_lead_time(sound)
@@ -150,6 +151,7 @@ class ReportGenerator:
                 "visual_intensity": visual_intensity,
                 "visual_description": js.primary_frame.description,
                 "dialogue": dialogue_text,
+                "nearby_dialogues": js.nearby_dialogues,
                 "sound_count": sound_count,
                 "max_volume": max_volume,
                 "max_lead_time": max_lead_time,
@@ -216,12 +218,14 @@ class ReportGenerator:
                     f"可能是音效超出了 ±5s 关联窗口"
                 )
 
-            if js.primary_frame.dialogue:
+            all_dialogues = js.get_all_dialogue_texts()
+            if all_dialogues:
                 for sound in js.sounds:
                     if js.has_dialogue_conflict(sound):
+                        dlg_display = "' / '".join(all_dialogues)
                         warnings.append(
                             f"跳吓点 {js.id} 的音效 '{sound.name}' "
-                            f"可能覆盖对白: '{js.primary_frame.dialogue}'"
+                            f"(峰值 {sound.max_volume_time:.3f}s) 可能覆盖对白: '{dlg_display}'"
                         )
 
         for i, js in enumerate(jumpscares):
@@ -422,6 +426,17 @@ class ReportGenerator:
                     (js['dialogue'], "italic yellow")
                 )
             )
+        if js.get('nearby_dialogues'):
+            for nd in js['nearby_dialogues']:
+                offset = nd.get('offset', 0)
+                offset_str = f"{offset:+.3f}s"
+                header.add_row(
+                    "",
+                    Text.assemble(
+                        (f"  附近对白({offset_str}): ", "dim"),
+                        (f"{nd.get('text', '')}", "italic bright_yellow")
+                    )
+                )
 
         console.print(header)
 

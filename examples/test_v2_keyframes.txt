@@ -1,0 +1,13 @@
+# 镜头 SC02_07 V2 关键帧 - 综合测试场景
+# 格式: 时间|类型|描述|强度|对白|是否爆点
+0.0|silence_hit|开场静默气氛建立|3||
+1.0|light_flicker|走廊灯光开始闪烁|4||
+2.2|door_creak|远处门锁声|6||
+3.5|character_turn|主角突然回头|7||
+4.0|subtitle||5|"等等...那是什么声音?"|
+4.3|monster_enter|怪物从门口探出头|8.5||
+4.5|monster_full|怪物完全冲入走廊|9.5||true
+4.5|subtitle||5|"跑!!!"|
+5.1|camera_shake|怪物扑向镜头|8||
+6.0|jump_cut|画面切到空走廊|7||true
+7.0|subtitle||5|"刚才那是...梦?"|

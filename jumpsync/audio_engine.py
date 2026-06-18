@@ -46,12 +46,38 @@ class AudioEngine:
         patterns = [
             (re.compile(r'(提前|advance|lead)\s+([\w\u4e00-\u9fa5]+)\s+(-?[\d.]+)\s*s?', re.I), 'advance'),
             (re.compile(r'(延迟|delay|postpone)\s+([\w\u4e00-\u9fa5]+)\s+(-?[\d.]+)\s*s?', re.I), 'delay'),
-            (re.compile(r'(放在|对齐|align|set)\s+([\w\u4e00-\u9fa5]+)\s+(?:at|on|到|于)?\s*([\w\u4e00-\u9fa5]+)\s*(?:后|after|\+)?\s*(-?[\d.]+)?\s*s?', re.I), 'set_offset'),
+            (re.compile(
+                r'(放在|对齐|align|set)\s+'
+                r'([\w\u4e00-\u9fa5]+)\s+'
+                r'(?:at|on|到|于)?\s*'
+                r'([\w\u4e00-\u9fa5]+)'
+                r'\s*(-?[\d.]+)?\s*s?',
+                re.I
+            ), 'set_offset'),
             (re.compile(r'(静默|silence|mute)\s+([\d.]+)\s*[~-]\s*([\d.]+)\s*s?', re.I), 'silence_range'),
             (re.compile(r'(音量|volume|max)\s+([\w\u4e00-\u9fa5]+)\s+([\d.]+)', re.I), 'max_volume'),
             (re.compile(r'(偏移|offset)\s+([\w\u4e00-\u9fa5]+)\s+(-?[\d.]+)\s*s?', re.I), 'set_offset_value'),
         ]
         return patterns
+
+    @staticmethod
+    def _split_anchor_and_direction(raw_anchor: str, raw_value: Optional[str]) -> Tuple[str, float]:
+        DIRECTION_WORDS = ['前', 'before', '后', 'after']
+        direction = 1.0
+        anchor = raw_anchor.strip()
+        value = float(raw_value) if raw_value else 0.0
+
+        for dw in DIRECTION_WORDS:
+            if anchor.endswith(dw):
+                anchor = anchor[:-len(dw)].rstrip()
+                if dw in ['前', 'before']:
+                    direction = -1.0
+                else:
+                    direction = 1.0
+                break
+
+        value = value * direction
+        return anchor, value
 
     def parse_sound_type(self, type_str: str) -> SoundType:
         type_str = type_str.strip().lower()
@@ -206,8 +232,10 @@ class AudioEngine:
                     )
                 elif action == 'set_offset':
                     target = match.group(2)
-                    anchor = match.group(3)
-                    value = float(match.group(4)) if match.group(4) else 0.0
+                    raw_anchor = match.group(3)
+                    raw_value = match.group(4)
+                    anchor, value = self._split_anchor_and_direction(raw_anchor, raw_value)
+
                     return AdjustmentCommand(
                         command=cmd_str,
                         action='set_offset',
@@ -287,11 +315,12 @@ class AudioEngine:
                 if cmd.action in ['advance', 'delay', 'set_offset_value']:
                     sound.offset += cmd.value if cmd.value else 0.0
                 elif cmd.action == 'set_offset' and cmd.anchor:
+                    anchor_norm = self._normalize_frame_type(cmd.anchor)
                     anchor_time = self._get_anchor_time(cmd.anchor, frame_time_map, sound)
                     if anchor_time is not None:
                         sound.base_time = anchor_time
                         sound.offset = cmd.value if cmd.value else 0.0
-                        sound.anchor_frame = self._normalize_frame_type(cmd.anchor)
+                        sound.anchor_frame = anchor_norm
                 elif cmd.action == 'max_volume' and cmd.value is not None:
                     sound.max_volume = min(1.0, max(0.0, cmd.value))
 
@@ -373,26 +402,37 @@ class AudioEngine:
         for sound in sounds:
             sound_start = sound.actual_time
             sound_end = sound.end_time
+            sound_duration = sound_end - sound_start
             muted = False
 
             for sw in silence_windows:
-                if sw.start <= sound_start <= sw.end or sw.start <= sound_end <= sw.end:
-                    overlap_start = max(sound_start, sw.start)
-                    overlap_end = min(sound_end, sw.end)
-                    overlap_duration = overlap_end - overlap_start
-                    sound_duration = sound_end - sound_start
+                overlap_start = max(sound_start, sw.start)
+                overlap_end = min(sound_end, sw.end)
+                has_overlap = overlap_end > overlap_start
 
-                    if overlap_duration / sound_duration > 0.5:
+                if has_overlap:
+                    overlap_duration = overlap_end - overlap_start
+
+                    if sound_duration > 0 and overlap_duration / sound_duration > 0.5:
                         warnings.append(
                             f"音效 '{sound.name}' ({sound_start:.3f}s-{sound_end:.3f}s) "
-                            f"被静默窗口 ({sw.start:.3f}s-{sw.end:.3f}s) 覆盖，已静音"
+                            f"被静默窗口 ({sw.start:.3f}s-{sw.end:.3f}s) 覆盖超过50%，已静音"
                         )
                         muted = True
                         break
                     else:
-                        warnings.append(
-                            f"音效 '{sound.name}' 与静默窗口部分重叠 ({sw.reason})"
-                        )
+                        contains_window = (sound_start <= sw.start and sound_end >= sw.end)
+                        if contains_window:
+                            warnings.append(
+                                f"音效 '{sound.name}' ({sound_start:.3f}s-{sound_end:.3f}s) "
+                                f"跨越静默窗口 ({sw.start:.3f}s-{sw.end:.3f}s, {sw.reason})，"
+                                f"重叠 {overlap_duration:.2f}s/{sound_duration:.2f}s"
+                            )
+                        else:
+                            warnings.append(
+                                f"音效 '{sound.name}' 与静默窗口部分重叠 "
+                                f"({sw.reason}: {overlap_duration:.2f}s)"
+                            )
 
             if not muted:
                 adjusted_sounds.append(sound)
@@ -405,13 +445,58 @@ class AudioEngine:
         sounds: List[SoundEffect],
         window: float = 5.0
     ) -> List[JumpScarePoint]:
+        SOUND_RELEVANCE_WINDOW = {
+            SoundType.LOW_RUMBLE: (-3.5, 0.5),
+            SoundType.BREATHING: (-2.5, 1.5),
+            SoundType.WHISPER: (-2.5, 1.0),
+            SoundType.FOOTSTEPS: (-2.5, 1.5),
+            SoundType.DOOR_SOUND: (-2.0, 1.0),
+            SoundType.SCREAM: (-0.5, 2.0),
+            SoundType.STINGER: (-0.8, 1.5),
+            SoundType.SILENCE: (-3.0, 3.0),
+            SoundType.CUSTOM: (-3.0, 3.0),
+        }
+
         for js in jumpscares:
             js.sounds = []
+
+        for js in jumpscares:
             js_time = js.visual_time
+            js_frame_type = js.primary_frame.frame_type.value
+
             for sound in sounds:
                 sound_time = sound.actual_time
-                if abs(sound_time - js_time) <= window:
+                time_diff = sound_time - js_time
+
+                sound_win = SOUND_RELEVANCE_WINDOW.get(
+                    sound.sound_type,
+                    SOUND_RELEVANCE_WINDOW[SoundType.CUSTOM]
+                )
+                min_offset, max_offset = sound_win
+
+                if sound.anchor_frame and sound.anchor_frame != js_frame_type:
+                    nearest_js = None
+                    nearest_diff = float('inf')
+                    for other_js in jumpscares:
+                        if other_js.primary_frame.frame_type.value == sound.anchor_frame:
+                            d = abs(sound.actual_time - other_js.visual_time)
+                            if d < nearest_diff:
+                                nearest_diff = d
+                                nearest_js = other_js
+                    if nearest_js and nearest_js.id != js.id:
+                        continue
+
+                in_window = min_offset <= time_diff <= max_offset
+                if not in_window and abs(time_diff) > window:
+                    continue
+
+                if not in_window and sound.anchor_frame != js_frame_type:
+                    continue
+
+                if sound not in js.sounds:
                     js.sounds.append(sound)
+
+        for js in jumpscares:
             js.sounds.sort(key=lambda s: s.actual_time)
 
         return jumpscares
