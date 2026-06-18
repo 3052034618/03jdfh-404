@@ -1,0 +1,11 @@
+# 镜头 SC01_03 关键帧
+# 格式: 时间|类型|描述|强度|对白|是否爆点
+0.0|silence_hit|开场静默|3||
+1.5|light_flicker|灯光闪烁|5||
+2.3|door_creak|走廊尽头门响|6||
+3.1|character_turn|主角回头|7||
+3.8|monster_enter|怪物从阴影中出现|8||
+4.5|monster_full|怪物完全入画|9||true
+4.5|subtitle||5|"它一直在这里..."|
+5.2|camera_shake|镜头剧烈震动|8||
+6.0|jump_cut|跳切到空房间|7||true

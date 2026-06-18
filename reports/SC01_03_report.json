@@ -1,0 +1,660 @@
+{
+  "shot_id": "SC01_03",
+  "video_path": "videos/shot03_roughcut.mp4",
+  "duration": 8.0,
+  "total_keyframes": 9,
+  "total_jumpscares": 5,
+  "total_sounds": 7,
+  "jumpscare_analysis": [
+    {
+      "id": "JS001",
+      "name": "角色回头@3.1s",
+      "visual_time": 3.1,
+      "frame_type": "角色回头",
+      "visual_intensity": 7.0,
+      "visual_description": "主角回头",
+      "dialogue": null,
+      "sound_count": 6,
+      "max_volume": 1.0,
+      "max_lead_time": 2.9,
+      "has_dialogue_cover": false,
+      "sound_push_score": 9.74,
+      "visual_score": 7.0,
+      "dominant_type": "sound_driven",
+      "balance_ratio": 1.39,
+      "sounds": [
+        {
+          "name": "门轴响",
+          "type": "门响",
+          "sound_time": 2.3,
+          "visual_time": 3.1,
+          "lead_time": 0.8,
+          "max_volume": 0.7,
+          "max_volume_time": 2.35,
+          "duration": 0.8,
+          "dialogue_cover": false,
+          "anchor": null,
+          "offset": 0.0
+        },
+        {
+          "name": "呼吸加速",
+          "type": "呼吸声",
+          "sound_time": 3.1,
+          "visual_time": 3.1,
+          "lead_time": 0.0,
+          "max_volume": 0.6,
+          "max_volume_time": 3.2,
+          "duration": 2.0,
+          "dialogue_cover": false,
+          "anchor": "character_turn",
+          "offset": 0.0
+        },
+        {
+          "name": "怪物嘶吼",
+          "type": "音效爆点",
+          "sound_time": 4.5,
+          "visual_time": 3.1,
+          "lead_time": -1.4,
+          "max_volume": 1.0,
+          "max_volume_time": 4.52,
+          "duration": 1.2,
+          "dialogue_cover": false,
+          "anchor": "monster_full",
+          "offset": 0.0
+        },
+        {
+          "name": "主角尖叫",
+          "type": "尖叫",
+          "sound_time": 4.7,
+          "visual_time": 3.1,
+          "lead_time": -1.6,
+          "max_volume": 0.95,
+          "max_volume_time": 4.75,
+          "duration": 1.5,
+          "dialogue_cover": false,
+          "anchor": "monster_full",
+          "offset": 0.2
+        },
+        {
+          "name": "镜头冲击",
+          "type": "音效爆点",
+          "sound_time": 5.1,
+          "visual_time": 3.1,
+          "lead_time": -2.0,
+          "max_volume": 0.8,
+          "max_volume_time": 5.11,
+          "duration": 0.5,
+          "dialogue_cover": false,
+          "anchor": "camera_shake",
+          "offset": -0.1
+        },
+        {
+          "name": "瞬爆音",
+          "type": "音效爆点",
+          "sound_time": 6.0,
+          "visual_time": 3.1,
+          "lead_time": -2.9,
+          "max_volume": 1.0,
+          "max_volume_time": 6.005,
+          "duration": 0.3,
+          "dialogue_cover": false,
+          "anchor": "jump_cut",
+          "offset": 0.0
+        }
+      ],
+      "context": "前后关键帧: 灯光闪烁, 门锁响, 怪物入画, 怪物完全入画, 字幕出现, 镜头震动, 跳切"
+    },
+    {
+      "id": "JS002",
+      "name": "怪物入画@3.8s",
+      "visual_time": 3.8,
+      "frame_type": "怪物入画",
+      "visual_intensity": 8.0,
+      "visual_description": "怪物从阴影中出现",
+      "dialogue": null,
+      "sound_count": 6,
+      "max_volume": 1.0,
+      "max_lead_time": 2.2,
+      "has_dialogue_cover": false,
+      "sound_push_score": 9.32,
+      "visual_score": 8.0,
+      "dominant_type": "balanced",
+      "balance_ratio": 1.17,
+      "sounds": [
+        {
+          "name": "门轴响",
+          "type": "门响",
+          "sound_time": 2.3,
+          "visual_time": 3.8,
+          "lead_time": 1.5,
+          "max_volume": 0.7,
+          "max_volume_time": 2.35,
+          "duration": 0.8,
+          "dialogue_cover": false,
+          "anchor": null,
+          "offset": 0.0
+        },
+        {
+          "name": "呼吸加速",
+          "type": "呼吸声",
+          "sound_time": 3.1,
+          "visual_time": 3.8,
+          "lead_time": 0.7,
+          "max_volume": 0.6,
+          "max_volume_time": 3.2,
+          "duration": 2.0,
+          "dialogue_cover": false,
+          "anchor": "character_turn",
+          "offset": 0.0
+        },
+        {
+          "name": "怪物嘶吼",
+          "type": "音效爆点",
+          "sound_time": 4.5,
+          "visual_time": 3.8,
+          "lead_time": -0.7,
+          "max_volume": 1.0,
+          "max_volume_time": 4.52,
+          "duration": 1.2,
+          "dialogue_cover": false,
+          "anchor": "monster_full",
+          "offset": 0.0
+        },
+        {
+          "name": "主角尖叫",
+          "type": "尖叫",
+          "sound_time": 4.7,
+          "visual_time": 3.8,
+          "lead_time": -0.9,
+          "max_volume": 0.95,
+          "max_volume_time": 4.75,
+          "duration": 1.5,
+          "dialogue_cover": false,
+          "anchor": "monster_full",
+          "offset": 0.2
+        },
+        {
+          "name": "镜头冲击",
+          "type": "音效爆点",
+          "sound_time": 5.1,
+          "visual_time": 3.8,
+          "lead_time": -1.3,
+          "max_volume": 0.8,
+          "max_volume_time": 5.11,
+          "duration": 0.5,
+          "dialogue_cover": false,
+          "anchor": "camera_shake",
+          "offset": -0.1
+        },
+        {
+          "name": "瞬爆音",
+          "type": "音效爆点",
+          "sound_time": 6.0,
+          "visual_time": 3.8,
+          "lead_time": -2.2,
+          "max_volume": 1.0,
+          "max_volume_time": 6.005,
+          "duration": 0.3,
+          "dialogue_cover": false,
+          "anchor": "jump_cut",
+          "offset": 0.0
+        }
+      ],
+      "context": "前后关键帧: 灯光闪烁, 门锁响, 角色回头, 怪物完全入画, 字幕出现, 镜头震动, 跳切"
+    },
+    {
+      "id": "JS003",
+      "name": "怪物完全入画@4.5s",
+      "visual_time": 4.5,
+      "frame_type": "怪物完全入画",
+      "visual_intensity": 9.0,
+      "visual_description": "怪物完全入画",
+      "dialogue": null,
+      "sound_count": 6,
+      "max_volume": 1.0,
+      "max_lead_time": 2.2,
+      "has_dialogue_cover": false,
+      "sound_push_score": 9.32,
+      "visual_score": 9.0,
+      "dominant_type": "balanced",
+      "balance_ratio": 1.04,
+      "sounds": [
+        {
+          "name": "门轴响",
+          "type": "门响",
+          "sound_time": 2.3,
+          "visual_time": 4.5,
+          "lead_time": 2.2,
+          "max_volume": 0.7,
+          "max_volume_time": 2.35,
+          "duration": 0.8,
+          "dialogue_cover": false,
+          "anchor": null,
+          "offset": 0.0
+        },
+        {
+          "name": "呼吸加速",
+          "type": "呼吸声",
+          "sound_time": 3.1,
+          "visual_time": 4.5,
+          "lead_time": 1.4,
+          "max_volume": 0.6,
+          "max_volume_time": 3.2,
+          "duration": 2.0,
+          "dialogue_cover": false,
+          "anchor": "character_turn",
+          "offset": 0.0
+        },
+        {
+          "name": "怪物嘶吼",
+          "type": "音效爆点",
+          "sound_time": 4.5,
+          "visual_time": 4.5,
+          "lead_time": 0.0,
+          "max_volume": 1.0,
+          "max_volume_time": 4.52,
+          "duration": 1.2,
+          "dialogue_cover": false,
+          "anchor": "monster_full",
+          "offset": 0.0
+        },
+        {
+          "name": "主角尖叫",
+          "type": "尖叫",
+          "sound_time": 4.7,
+          "visual_time": 4.5,
+          "lead_time": -0.2,
+          "max_volume": 0.95,
+          "max_volume_time": 4.75,
+          "duration": 1.5,
+          "dialogue_cover": false,
+          "anchor": "monster_full",
+          "offset": 0.2
+        },
+        {
+          "name": "镜头冲击",
+          "type": "音效爆点",
+          "sound_time": 5.1,
+          "visual_time": 4.5,
+          "lead_time": -0.6,
+          "max_volume": 0.8,
+          "max_volume_time": 5.11,
+          "duration": 0.5,
+          "dialogue_cover": false,
+          "anchor": "camera_shake",
+          "offset": -0.1
+        },
+        {
+          "name": "瞬爆音",
+          "type": "音效爆点",
+          "sound_time": 6.0,
+          "visual_time": 4.5,
+          "lead_time": -1.5,
+          "max_volume": 1.0,
+          "max_volume_time": 6.005,
+          "duration": 0.3,
+          "dialogue_cover": false,
+          "anchor": "jump_cut",
+          "offset": 0.0
+        }
+      ],
+      "context": "前后关键帧: 灯光闪烁, 门锁响, 角色回头, 怪物入画, 字幕出现, 镜头震动, 跳切"
+    },
+    {
+      "id": "JS004",
+      "name": "镜头震动@5.2s",
+      "visual_time": 5.2,
+      "frame_type": "镜头震动",
+      "visual_intensity": 8.0,
+      "visual_description": "镜头剧烈震动",
+      "dialogue": null,
+      "sound_count": 6,
+      "max_volume": 1.0,
+      "max_lead_time": 2.9,
+      "has_dialogue_cover": false,
+      "sound_push_score": 9.74,
+      "visual_score": 8.0,
+      "dominant_type": "sound_driven",
+      "balance_ratio": 1.22,
+      "sounds": [
+        {
+          "name": "门轴响",
+          "type": "门响",
+          "sound_time": 2.3,
+          "visual_time": 5.2,
+          "lead_time": 2.9,
+          "max_volume": 0.7,
+          "max_volume_time": 2.35,
+          "duration": 0.8,
+          "dialogue_cover": false,
+          "anchor": null,
+          "offset": 0.0
+        },
+        {
+          "name": "呼吸加速",
+          "type": "呼吸声",
+          "sound_time": 3.1,
+          "visual_time": 5.2,
+          "lead_time": 2.1,
+          "max_volume": 0.6,
+          "max_volume_time": 3.2,
+          "duration": 2.0,
+          "dialogue_cover": false,
+          "anchor": "character_turn",
+          "offset": 0.0
+        },
+        {
+          "name": "怪物嘶吼",
+          "type": "音效爆点",
+          "sound_time": 4.5,
+          "visual_time": 5.2,
+          "lead_time": 0.7,
+          "max_volume": 1.0,
+          "max_volume_time": 4.52,
+          "duration": 1.2,
+          "dialogue_cover": false,
+          "anchor": "monster_full",
+          "offset": 0.0
+        },
+        {
+          "name": "主角尖叫",
+          "type": "尖叫",
+          "sound_time": 4.7,
+          "visual_time": 5.2,
+          "lead_time": 0.5,
+          "max_volume": 0.95,
+          "max_volume_time": 4.75,
+          "duration": 1.5,
+          "dialogue_cover": false,
+          "anchor": "monster_full",
+          "offset": 0.2
+        },
+        {
+          "name": "镜头冲击",
+          "type": "音效爆点",
+          "sound_time": 5.1,
+          "visual_time": 5.2,
+          "lead_time": 0.1,
+          "max_volume": 0.8,
+          "max_volume_time": 5.11,
+          "duration": 0.5,
+          "dialogue_cover": false,
+          "anchor": "camera_shake",
+          "offset": -0.1
+        },
+        {
+          "name": "瞬爆音",
+          "type": "音效爆点",
+          "sound_time": 6.0,
+          "visual_time": 5.2,
+          "lead_time": -0.8,
+          "max_volume": 1.0,
+          "max_volume_time": 6.005,
+          "duration": 0.3,
+          "dialogue_cover": false,
+          "anchor": "jump_cut",
+          "offset": 0.0
+        }
+      ],
+      "context": "前后关键帧: 门锁响, 角色回头, 怪物入画, 怪物完全入画, 字幕出现, 跳切"
+    },
+    {
+      "id": "JS005",
+      "name": "跳切@6.0s",
+      "visual_time": 6.0,
+      "frame_type": "跳切",
+      "visual_intensity": 7.0,
+      "visual_description": "跳切到空房间",
+      "dialogue": null,
+      "sound_count": 6,
+      "max_volume": 1.0,
+      "max_lead_time": 3.7,
+      "has_dialogue_cover": false,
+      "sound_push_score": 10.0,
+      "visual_score": 7.0,
+      "dominant_type": "sound_driven",
+      "balance_ratio": 1.43,
+      "sounds": [
+        {
+          "name": "门轴响",
+          "type": "门响",
+          "sound_time": 2.3,
+          "visual_time": 6.0,
+          "lead_time": 3.7,
+          "max_volume": 0.7,
+          "max_volume_time": 2.35,
+          "duration": 0.8,
+          "dialogue_cover": false,
+          "anchor": null,
+          "offset": 0.0
+        },
+        {
+          "name": "呼吸加速",
+          "type": "呼吸声",
+          "sound_time": 3.1,
+          "visual_time": 6.0,
+          "lead_time": 2.9,
+          "max_volume": 0.6,
+          "max_volume_time": 3.2,
+          "duration": 2.0,
+          "dialogue_cover": false,
+          "anchor": "character_turn",
+          "offset": 0.0
+        },
+        {
+          "name": "怪物嘶吼",
+          "type": "音效爆点",
+          "sound_time": 4.5,
+          "visual_time": 6.0,
+          "lead_time": 1.5,
+          "max_volume": 1.0,
+          "max_volume_time": 4.52,
+          "duration": 1.2,
+          "dialogue_cover": false,
+          "anchor": "monster_full",
+          "offset": 0.0
+        },
+        {
+          "name": "主角尖叫",
+          "type": "尖叫",
+          "sound_time": 4.7,
+          "visual_time": 6.0,
+          "lead_time": 1.3,
+          "max_volume": 0.95,
+          "max_volume_time": 4.75,
+          "duration": 1.5,
+          "dialogue_cover": false,
+          "anchor": "monster_full",
+          "offset": 0.2
+        },
+        {
+          "name": "镜头冲击",
+          "type": "音效爆点",
+          "sound_time": 5.1,
+          "visual_time": 6.0,
+          "lead_time": 0.9,
+          "max_volume": 0.8,
+          "max_volume_time": 5.11,
+          "duration": 0.5,
+          "dialogue_cover": false,
+          "anchor": "camera_shake",
+          "offset": -0.1
+        },
+        {
+          "name": "瞬爆音",
+          "type": "音效爆点",
+          "sound_time": 6.0,
+          "visual_time": 6.0,
+          "lead_time": 0.0,
+          "max_volume": 1.0,
+          "max_volume_time": 6.005,
+          "duration": 0.3,
+          "dialogue_cover": false,
+          "anchor": "jump_cut",
+          "offset": 0.0
+        }
+      ],
+      "context": "前后关键帧: 角色回头, 怪物入画, 怪物完全入画, 字幕出现, 镜头震动"
+    }
+  ],
+  "timeline_summary": [
+    {
+      "time_window": "0.0s - 1.0s",
+      "keyframes": [
+        {
+          "time": 0.0,
+          "type": "静默点",
+          "intensity": 3.0,
+          "description": "开场静默"
+        }
+      ],
+      "sounds": [],
+      "silence": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "reason": "用户指定静默窗口"
+        }
+      ]
+    },
+    {
+      "time_window": "1.0s - 2.0s",
+      "keyframes": [
+        {
+          "time": 1.5,
+          "type": "灯光闪烁",
+          "intensity": 5.0,
+          "description": "灯光闪烁"
+        }
+      ],
+      "sounds": [],
+      "silence": []
+    },
+    {
+      "time_window": "2.0s - 3.0s",
+      "keyframes": [
+        {
+          "time": 2.3,
+          "type": "门锁响",
+          "intensity": 6.0,
+          "description": "走廊尽头门响"
+        }
+      ],
+      "sounds": [
+        {
+          "time": 2.3,
+          "name": "门轴响",
+          "type": "门响",
+          "volume": 0.7
+        }
+      ],
+      "silence": []
+    },
+    {
+      "time_window": "3.0s - 4.0s",
+      "keyframes": [
+        {
+          "time": 3.1,
+          "type": "角色回头",
+          "intensity": 7.0,
+          "description": "主角回头"
+        },
+        {
+          "time": 3.8,
+          "type": "怪物入画",
+          "intensity": 8.0,
+          "description": "怪物从阴影中出现"
+        }
+      ],
+      "sounds": [
+        {
+          "time": 3.1,
+          "name": "呼吸加速",
+          "type": "呼吸声",
+          "volume": 0.6
+        }
+      ],
+      "silence": []
+    },
+    {
+      "time_window": "4.0s - 5.0s",
+      "keyframes": [
+        {
+          "time": 4.5,
+          "type": "怪物完全入画",
+          "intensity": 9.0,
+          "description": "怪物完全入画"
+        },
+        {
+          "time": 4.5,
+          "type": "字幕出现",
+          "intensity": 5.0,
+          "description": ""
+        }
+      ],
+      "sounds": [
+        {
+          "time": 4.5,
+          "name": "怪物嘶吼",
+          "type": "音效爆点",
+          "volume": 1.0
+        },
+        {
+          "time": 4.7,
+          "name": "主角尖叫",
+          "type": "尖叫",
+          "volume": 0.95
+        }
+      ],
+      "silence": []
+    },
+    {
+      "time_window": "5.0s - 6.0s",
+      "keyframes": [
+        {
+          "time": 5.2,
+          "type": "镜头震动",
+          "intensity": 8.0,
+          "description": "镜头剧烈震动"
+        }
+      ],
+      "sounds": [
+        {
+          "time": 5.1,
+          "name": "镜头冲击",
+          "type": "音效爆点",
+          "volume": 0.8
+        }
+      ],
+      "silence": []
+    },
+    {
+      "time_window": "6.0s - 7.0s",
+      "keyframes": [
+        {
+          "time": 6.0,
+          "type": "跳切",
+          "intensity": 7.0,
+          "description": "跳切到空房间"
+        }
+      ],
+      "sounds": [
+        {
+          "time": 6.0,
+          "name": "瞬爆音",
+          "type": "音效爆点",
+          "volume": 1.0
+        }
+      ],
+      "silence": []
+    }
+  ],
+  "warnings": [
+    "音效 '环境低频' 与静默窗口部分重叠 (用户指定静默窗口)",
+    "跳吓点 JS001 和 JS002 间隔过短 (0.70s)，可能导致疲劳",
+    "跳吓点 JS002 和 JS003 间隔过短 (0.70s)，可能导致疲劳",
+    "跳吓点 JS003 和 JS004 间隔过短 (0.70s)，可能导致疲劳",
+    "跳吓点 JS004 和 JS005 间隔过短 (0.80s)，可能导致疲劳"
+  ],
+  "overall_assessment": "镜头 SC01_03 共 5 个跳吓点，密度 37.5 次/分钟。\n  类型分布: 声音主导 3 个，画面主导 0 个，平衡 2 个\n  平均画面强度: 7.80/10\n  平均声音推力: 9.62/10\n  整体倾向: 音画平衡 (音画比 1.23)\n  建议: 音画配合良好，保持当前设计方向"
+}
